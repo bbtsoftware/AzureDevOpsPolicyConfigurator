@@ -1,0 +1,27 @@
+version: '{build}'
+image: Visual Studio 2022
+
+skip_branch_with_pr: true
+
+environment:
+  BUILD_CONFIGURATION: Release
+  DOTNET_SDK_VERSION: 10.0.100
+
+install:
+  - ps: >-
+      $ErrorActionPreference = 'Stop';
+      Invoke-WebRequest https://dot.net/v1/dotnet-install.ps1 -OutFile dotnet-install.ps1;
+      .\dotnet-install.ps1 -Version $env:DOTNET_SDK_VERSION -InstallDir "$env:USERPROFILE\.dotnet";
+      $env:Path = "$env:USERPROFILE\.dotnet;" + $env:Path;
+      dotnet --info
+
+build_script:
+  - ps: dotnet restore .\src\AzureDevOpsPolicyConfigurator.slnx
+  - ps: dotnet build .\src\AzureDevOpsPolicyConfigurator.slnx --configuration $env:BUILD_CONFIGURATION --no-restore
+
+test_script:
+  - ps: dotnet test .\src\AzureDevOpsPolicyConfigurator.Tests\AzureDevOpsPolicyConfigurator.Tests.csproj --configuration $env:BUILD_CONFIGURATION --no-build --verbosity normal
+
+artifacts:
+  - path: src\BuildArtifacts\**\*
+    name: build-artifacts
