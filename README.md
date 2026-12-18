@@ -21,7 +21,7 @@ This tool gets the current policies for projects, repositories and branches, or 
 
 ### General
 
-The tool is targeted to .Net 7.0 / meaning, it can be used besides windows
+The tool is targeted to .NET 10 / meaning, it can be used besides windows
 machines also on linux, macs, etc. The tool is wrapped in a Chocolatey package, so it can be easily
 installed onto a windows 10 machine, where the package builds an executable itself, and installs
 it to the client machine. Nevertheless, the tool can be targeted onto any runtime.
