@@ -19,7 +19,7 @@ Azure DevOps policy configurator allows to apply policy settings on an Azure Dev
     </description>
     <licenseUrl>https://github.com/bbtsoftware/AzureDevOpsPolicyConfigurator/blob/develop/LICENSE</licenseUrl>
     <projectUrl>https://github.com/bbtsoftware/AzureDevOpsPolicyConfigurator</projectUrl>
-    <projectSourceUrl>https://github.com/bbtsoftware/AzureDevOpsPolicyConfigurator</projectSourceUrl>
+    <iconUrl>https://raw.githubusercontent.com/bbtsoftware/AzureDevOpsPolicyConfigurator/develop/assets/icon.svg</iconUrl>
     <docsUrl>https://github.com/bbtsoftware/AzureDevOpsPolicyConfigurator</docsUrl>
     <packageSourceUrl>https://github.com/bbtsoftware/AzureDevOpsPolicyConfigurator</packageSourceUrl>
     <bugTrackerUrl>https://github.com/bbtsoftware/AzureDevOpsPolicyConfigurator/issues</bugTrackerUrl>
