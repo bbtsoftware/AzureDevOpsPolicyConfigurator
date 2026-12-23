@@ -58,7 +58,7 @@ jobs:
         run: mkdir ..\package
 
       - name: Copy license file
-        run: copy ..\License ..\nuspec\chocolatey\
+        run: copy ..\LICENSE ..\nuspec\chocolatey\tools\LICENSE.txt
 
       - name: Package Chocolatey
         run: choco pack ..\nuspec\chocolatey\AzureDevOpsPolicyConfigurator.nuspec --Version ${{ env.BUILD_VERSION }} --outputdirectory ..\package Configuration=${{ env.BUILD_CONFIG }}
