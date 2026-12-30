@@ -82,7 +82,11 @@ namespace AzureDevOpsPolicyConfigurator.Logic
 
                     foreach (var repository in await getRepositoriesTask.ConfigureAwait(false))
                     {
-                        var branches = await gitRepositoryClient.GetBranchesAsync(repository.Id).ConfigureAwait(false);
+                        if (repository.IsDisabled == true)
+                        {
+                            Logger.Info($"Skipping repository \"{repository.Name}\", because it's disabled");
+                            continue;
+                        }
 
                         if (!policyDefinition.IsRepositoryAllowed(repository))
                         {
@@ -91,6 +95,8 @@ namespace AzureDevOpsPolicyConfigurator.Logic
                         }
 
                         Logger.Info($"Starting repository: {repository.Name}");
+
+                        var branches = await gitRepositoryClient.GetBranchesAsync(repository.Id).ConfigureAwait(false);
 
                         var relevantPolicies = GetPoliciesForRepository(policyDefinition.Policies, project, repository);
                         var serverPolicy = grouppedRepositories.FirstOrDefault(x => x.Key == repository.Id.ToString());
